@@ -33,11 +33,9 @@ Demo 1 - M Shape Object, Single Step Dataset, Absolute Dynamics, No Obstacle, On
 
 Demo 2 - L Shape Object, Multi Step Dataset, Residual Dynamics, No Obstacle, One Contact Point
 
-Demo 3 - M Shape Object, Multi Step Dataset, Residual Dynamics, Obstacle, One Contact Point
+Demo 3 - U Shape Object, Single Step Dataset, Residual Dynamics, Obstacle, One Contact Point
 
-Demo 4 - U Shape Object, Single Step Dataset, Residual Dynamics, Obstacle, One Contact Point
-
-Demo 5 - U Shape Object, Single Step Dataset, Residual Dynamics, Obstacle, Many Contact Points
+Demo 4 - U Shape Object, Single Step Dataset, Residual Dynamics, Obstacle, Many Contact Points
 '''
 
 
@@ -91,7 +89,7 @@ def main():
             env.action_space.shape[0]
         )
 
-        save_path = 'pushing_M_single_abs_noobs_one_model.pt'
+        save_path = 'demo/models/pushing_M_single_abs_noobs_one_model.pt'
         pushing_M_single_abs_dynamics_model.load_state_dict(torch.load(save_path))
         pushing_M_single_abs_dynamics_model.eval()
 
@@ -120,7 +118,7 @@ def main():
         end_state = env.get_state()
         target_state = TARGET_POSE_FREE
         goal_distance = np.linalg.norm(end_state[:2] - target_state[:2])
-        goal_reached = goal_distance < (BOX_SIZE * 1.7)
+        goal_reached = goal_distance < (BOX_SIZE)
 
         if goal_reached:
             print("converged on try ", j)
@@ -130,15 +128,13 @@ def main():
     print(f"GOAL REACHED: {goal_reached}")
 
     # Save the gif
-    visualizer.get_gif(filename='demo1.gif')
-    print(f"Demo {curr_demo} complete. GIF saved as demo_{curr_demo}.gif.")
+    visualizer.get_gif(filename='demo/results/demo1.png')
+    print(f"Demo {curr_demo} complete. GIF saved as demo_{curr_demo}.png.")
     curr_demo += 1
 
 
 
     ######################################################################################
-
-
 
 
     # Demo 2 - L Shape Object, Multi Step Dataset, Residual Dynamics, No Obstacle, One Contact Point
@@ -171,7 +167,7 @@ def main():
             env.action_space.shape[0]
         )
 
-        save_path = 'pushing_L_multi_resid_noobs_one_model.pt'
+        save_path = 'demo/models/pushing_L_multi_resid_noobs_one_model.pt'
         pushing_L_multi_resid_dynamics_model.load_state_dict(torch.load(save_path))
         pushing_L_multi_resid_dynamics_model.eval()
 
@@ -200,7 +196,7 @@ def main():
         end_state = env.get_state()
         target_state = TARGET_POSE_FREE
         goal_distance = np.linalg.norm(end_state[:2] - target_state[:2])
-        goal_reached = goal_distance < (BOX_SIZE * 1.7)
+        goal_reached = goal_distance < (BOX_SIZE)
 
         if goal_reached:
             print("converged on try ", j)
@@ -210,100 +206,20 @@ def main():
     print(f"GOAL REACHED: {goal_reached}")
 
     # Save the gif
-    visualizer.get_gif(filename=f'demo{curr_demo}.gif')
-    print(f"Demo {curr_demo} complete. GIF saved as demo_{curr_demo}.gif.")
+    visualizer.get_gif(filename=f'demo/results/demo{curr_demo}.png')
+    print(f"Demo {curr_demo} complete. GIF saved as demo_{curr_demo}.png.")
     curr_demo += 1
 
 
     ######################################################################################
 
 
-    print(f"Running {curr_demo}/5 demos")
-
-    # Demo 3 - M Shape Object, Multi Step Dataset, Residual Dynamics, Obstacle, One Contact Point
-
+    # - Demo 3 - U Shape Object, Single Step Dataset, Residual Dynamics, Obstacle, One Contact Point
 
     j = 0
     goal_reached = False
     
-    while j < 5:
-        # Setup visualizer (creates a GIF)
-        visualizer = GIFVisualizer()
-
-        # Setup environment
-        env = PandaPushingEnv(
-            visualizer=visualizer,
-            render_non_push_motions=False,
-            camera_heigh=800,
-            camera_width=800,
-            render_every_n_steps=5,
-            shape = 'M',
-            include_obstacle=True
-        )
-        env.reset()
-
-        # Load model
-        pushing_M_multi_resid_dynamics_model = lsd.ResidualDynamicsModel(
-            env.observation_space.shape[0],
-            env.action_space.shape[0]
-        )
-
-        # save_path = 'Submission/pushing_M_multi_resid_obs_one_model.pt'
-        save_path = 'pushing_M_multi_resid_obs_one_model.pt'
-
-        pushing_M_multi_resid_dynamics_model.load_state_dict(torch.load(save_path))
-        pushing_M_multi_resid_dynamics_model.eval()
-
-        # Setup MPPI controller
-        controller = lsd.PushingController(
-            env,
-            pushing_M_multi_resid_dynamics_model,
-            lsd.free_pushing_cost_function,
-            num_samples=100,
-            horizon=20
-        )
-
-        # Reset environment
-        state = env.reset()
-
-        num_steps_max = 20
-
-        for i in tqdm(range(num_steps_max)):
-            action = controller.control(state)
-            state, reward, done, _ = env.step(action)
-
-            if done:
-                break
-
-        # Evaluate if goal is reached
-        end_state = env.get_state()
-        target_state = TARGET_POSE_FREE
-        goal_distance = np.linalg.norm(end_state[:2] - target_state[:2])
-        goal_reached = goal_distance < (BOX_SIZE * 2)
-
-        if goal_reached:
-            print("converged on try ", j)
-            break
-        j += 1
-
-    print(f"GOAL REACHED: {goal_reached}")
-
-    # Save the gif
-    visualizer.get_gif(filename=f'demo{curr_demo}.gif')
-    print(f"Demo {curr_demo} complete. GIF saved as demo_{curr_demo}.gif.")
-    curr_demo += 1
-
-
-
-    ######################################################################################
-
-
-    # - Demo 4 - U Shape Object, Single Step Dataset, Residual Dynamics, Obstacle, One Contact Point
-
-    j = 0
-    goal_reached = False
-    
-    while j < 2:
+    while j < 10:
         # Setup visualizer (creates a GIF)
         visualizer = GIFVisualizer()
 
@@ -325,7 +241,7 @@ def main():
             env.action_space.shape[0]
         )
 
-        save_path = 'pushing_U_single_resid_obs_one_model.pt'
+        save_path = 'demo/models/pushing_U_single_resid_obs_one_model.pt'
 
         pushing_U_single_resid_dynamics_model.load_state_dict(torch.load(save_path))
         pushing_U_single_resid_dynamics_model.eval()
@@ -355,7 +271,7 @@ def main():
         end_state = env.get_state()
         target_state = TARGET_POSE_FREE
         goal_distance = np.linalg.norm(end_state[:2] - target_state[:2])
-        goal_reached = goal_distance < (BOX_SIZE * 2)
+        goal_reached = goal_distance < (BOX_SIZE)
 
         if goal_reached:
             print("converged on try ", j)
@@ -365,8 +281,8 @@ def main():
     print(f"GOAL REACHED: {goal_reached}")
 
     # Save the gif
-    visualizer.get_gif(filename=f'demo{curr_demo}.gif')
-    print(f"Demo {curr_demo} complete. GIF saved as demo_{curr_demo}.gif.")
+    visualizer.get_gif(filename=f'demo/results/demo{curr_demo}.png')
+    print(f"Demo {curr_demo} complete. GIF saved as demo_{curr_demo}.png.")
     curr_demo += 1
 
 
@@ -374,14 +290,13 @@ def main():
     ######################################################################################
 
 
-
-    # - Demo 5 - U Shape Object, Single Step Dataset, Residual Dynamics, Obstacle, Many Contact Points
+    # - Demo 4 - U Shape Object, Single Step Dataset, Residual Dynamics, Obstacle, Many Contact Points
 
 
     j = 0
     goal_reached = False
     
-    while j < 50:
+    while j < 10:
         # Setup visualizer (creates a GIF)
         visualizer = GIFVisualizer()
 
@@ -403,7 +318,7 @@ def main():
             env.action_space.shape[0]
         )
 
-        save_path = 'pushing_U_single_resid_obs_many_model.pt'
+        save_path = 'demo/models/pushing_U_single_resid_obs_many_model.pt'
 
         pushing_U_single_resid_dynamics_model.load_state_dict(torch.load(save_path))
         pushing_U_single_resid_dynamics_model.eval()
@@ -433,7 +348,7 @@ def main():
         end_state = env.get_state()
         target_state = TARGET_POSE_FREE
         goal_distance = np.linalg.norm(end_state[:2] - target_state[:2])
-        goal_reached = goal_distance < (BOX_SIZE * 2)
+        goal_reached = goal_distance < (BOX_SIZE * 1.3)
 
         print(f"GOAL REACHED: {goal_reached}")
 
@@ -444,8 +359,8 @@ def main():
     
 
     # Save the gif
-    visualizer.get_gif(filename=f'demo{curr_demo}.gif')
-    print(f"Demo {curr_demo} complete. GIF saved as demo_{curr_demo}.gif.")
+    visualizer.get_gif(filename=f'demo/results/demo{curr_demo}.png')
+    print(f"Demo {curr_demo} complete. GIF saved as demo_{curr_demo}.png.")
 
 
 

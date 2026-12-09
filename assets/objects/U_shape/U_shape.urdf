@@ -1,0 +1,24 @@
+<?xml version="1.0" ?>
+<robot name="U_shape.urdf">
+  <link name="baseLink">
+    <contact>
+    	<friction_anchor/>
+    	   <lateral_friction value=".1"/>
+    </contact>
+    <visual>
+      <geometry>
+        <mesh filename="U_shape.obj" scale="1 1 1"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="U_shape.obj" scale="1 1 1"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="10.0"/>
+      <inertia ixx="1" iyy="1" izz="0.3" ixy="0.0" ixz="0.0" iyz="0.0"/>
+    </inertial>
+  </link>
+</robot>
+

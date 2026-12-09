@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<robot name="l_shape">
+  <link name="baseLink">
+
+    <!-- ======== FIXED INERTIAL ======== -->
+    <inertial>
+      <!-- now at the true COM -->
+      <origin xyz="0.055 0.100 0.025" rpy="0 0 0"/>
+      <mass value="0.00125"/>
+      <inertia
+        ixx="1.06770833e-05" ixy="0" ixz="0"
+        iyy="3.77083333e-06" iyz="0"
+        izz="1.39270833e-05"/>
+    </inertial>
+
+    <!-- ======== ADD FRICTION ANCHOR ======== -->
+    <contact>
+      <friction_anchor/>
+      <lateral_friction value="1.0"/>
+    </contact>
+
+    <!-- VISUAL #1: horizontal bar -->
+    <visual>
+      <origin xyz="0.1 0.025 0.025" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.2 0.05 0.05"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+    <collision>
+      <origin xyz="0.1 0.025 0.025" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.2 0.05 0.05"/>
+      </geometry>
+    </collision>
+
+    <!-- VISUAL #2: vertical bar -->
+    <visual>
+      <origin xyz="0.025 0.15 0.025" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.30 0.05"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+    <collision>
+      <origin xyz="0.025 0.15 0.025" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.05 0.30 0.05"/>
+      </geometry>
+    </collision>
+
+  </link>
+</robot>

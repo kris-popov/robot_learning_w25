@@ -10,6 +10,8 @@ import numpy as np
 from tqdm import tqdm
 import argparse
 
+from shape_utils import sample_shape_boundary
+
 
 # get the path to assets
 # hw_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)).split('/HW3')[0], 'HW3')
@@ -49,6 +51,7 @@ class PandaPushingEnv(gym.Env):
         self.targetUid = None  # Target object
         self.obstacleUid = None  # Obstacle object
 
+        self.shape = shape
         self.object_file_path = os.path.join(assets_dir, f"objects/{shape}_shape/{shape}_shape.urdf")
         self.target_file_path = os.path.join(assets_dir, f"objects/{shape}_shape/{shape}_shape.urdf")
         self.obstacle_file_path = os.path.join(assets_dir, "objects/obstacle/obstacle.urdf")
@@ -100,6 +103,9 @@ class PandaPushingEnv(gym.Env):
                                                            np.pi], dtype=np.float32)) 
         self.action_space = spaces.Box(low=np.array([-1, -np.pi * 0.5, 0], dtype=np.float32),
                                        high=np.array([1, np.pi * 0.5, 1], dtype=np.float32))  #
+
+    def get_shape_points(self):
+        return sample_shape_boundary(self.shape)
 
     def reset(self):
         self._set_object_positions()
@@ -358,7 +364,8 @@ class PandaPushingEnv(gym.Env):
             object_target_pose_planar = TARGET_POSE_OBSTACLES
         else:
             # free of obstacles
-            object_start_pose_planar = np.array([0.4, 0., np.pi * 0.2])
+            # object_start_pose_planar = np.array([0.4, 0., np.pi * 0.2])
+            object_start_pose_planar = np.array([0.35, -0.1, np.pi * 0.2])
             object_target_pose_planar = TARGET_POSE_FREE
         self.object_start_pose = self._planar_pose_to_world_pose(
             object_start_pose_planar)  # self.cube_pos_distribution.sample()

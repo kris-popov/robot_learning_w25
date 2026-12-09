@@ -10,7 +10,7 @@ import numpy as np
 from tqdm import tqdm
 import argparse
 
-from shape_utils import sample_l_shape, sample_u_shape, sample_m_shape
+from shape_utils import sample_shape_boundary
 
 
 # get the path to assets
@@ -52,6 +52,7 @@ class PandaPushingEnv(gym.Env):
         self.obstacleUid = None  # Obstacle object
 
 
+        self.shape = shape
         self.object_file_path = os.path.join(assets_dir, f"objects/{shape}_shape/{shape}_shape.urdf")
         self.target_file_path = os.path.join(assets_dir, f"objects/{shape}_shape/{shape}_shape.urdf")
 
@@ -108,6 +109,9 @@ class PandaPushingEnv(gym.Env):
             low=np.array([0.0, -1, -np.pi/2, 0.0], dtype=np.float32),
             high=np.array([self.num_faces-1, 1, np.pi/2, 1.0], dtype=np.float32),
         )  
+
+    def get_shape_points(self):
+        return sample_shape_boundary(self.shape)
 
     def reset(self):
         self._set_object_positions()

@@ -1,0 +1,11 @@
+/.venv/
+/__pycache__/
+/runs/
+
+demo2.py
+
+train_all_shapes.sh
+train_models_2.sh
+train_models.sh
+train_pushing_dynamics.py
+

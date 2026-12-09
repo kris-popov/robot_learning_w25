@@ -1,5 +1,4 @@
 import numpy as np
-import matplotlib.pyplot as plt
 
 
 
@@ -105,25 +104,40 @@ def sample_polygon_boundary(verts: np.ndarray, N: int):
 
 
 def sample_m_shape(N):
-    """
-    Sample N points uniformly along the boundary of YOUR specific M-shaped object.
-    """
-
+    """Sample the footprint boundary of M_shape.obj in object coordinates."""
     verts = np.array([
-        [-0.09,  0.07],  # Top left
-        [-0.09,  0.03],  # Left middle
-        [-0.03, -0.07],  # Bottom left leg
-        [-0.03, -0.03],  # Left valley
-        [ 0.00, -0.03],  # Bottom middle valley
-        [ 0.00,  0.03],  # Center rise
-        [ 0.03, -0.07],  # Bottom right leg
-        [ 0.03, -0.03],  # Right valley
-        [ 0.09, -0.03],  # Bottom outer right
-        [ 0.09,  0.03],  # Right middle
-        [ 0.09,  0.07],  # Top right
+        [-0.09,  0.07],
+        [-0.09,  0.03],
+        [-0.08,  0.03],
+        [-0.08, -0.03],
+        [-0.09, -0.03],
+        [-0.09, -0.07],
+        [-0.03, -0.07],
+        [-0.03, -0.03],
+        [-0.04, -0.03],
+        [-0.04,  0.01],
+        [ 0.00, -0.03],
+        [ 0.04,  0.01],
+        [ 0.04, -0.03],
+        [ 0.03, -0.03],
+        [ 0.03, -0.07],
+        [ 0.09, -0.07],
+        [ 0.09, -0.03],
+        [ 0.08, -0.03],
+        [ 0.08,  0.03],
+        [ 0.09,  0.03],
+        [ 0.09,  0.07],
+        [ 0.04,  0.07],
+        [ 0.00,  0.03],
+        [-0.04,  0.07],
     ], dtype=np.float32)
 
     return sample_polygon_boundary(verts, N)
 
 
-
+def sample_shape_boundary(shape, num_points=64):
+    """Return object-frame boundary samples for a supported pushing object."""
+    samplers = {"L": sample_l_shape, "M": sample_m_shape, "U": sample_u_shape}
+    if shape not in samplers:
+        raise ValueError(f"No boundary sampler for shape {shape!r}.")
+    return samplers[shape](num_points)

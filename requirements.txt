@@ -2,3 +2,7 @@ gym
 tqdm
 numpngw
 ipython
+torch
+matplotlib
+pybullet
+numpy
